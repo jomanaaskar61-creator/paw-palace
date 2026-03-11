@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Pet Hotel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+<div id="pageWrapper">
+    <div class="accessibility-controls">
+  <button onclick="zoomPage(1)">A+</button>
+  <button onclick="zoomPage(-1)">A-</button>
+  <button onclick="toggleDarkMode()">🌙</button>
+
+</div>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="index.html">Pet Hotel</a>
+    </div>
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="why-us.html">Why Us</a></li>
+  <li><a href="rooms.html">Rooms</a></li>
+  <li><a href="services.html">Services</a></li>
+  <li><a href="faq.html">FAQ</a></li>
+  <li><a href="reviews.html">Reviews</a></li>
+  <li><a href="privacy.html">Privacy</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO VIDEO -->
+<section class="hero">
+
+    <video autoplay muted loop playsinline>
+        <source src="videos/hero.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <span class="hero-tagline">Exclusive Private Boarding</span>
+
+        <h1>
+            A Refined Stay <br>
+            Designed Around <span class="accent-word">Your Dog</span>
+        </h1>
+
+        <p>
+            Personalized routines climate controlled suites and continuous supervision
+            create a calm luxurious environment your companion will truly enjoy.
+        </p>
+
+        <button class="luxury-btn">Reserve A Private Suite</button>
+    </div>
+
+</section>
+
+<section class="comfort-section">
+
+<div class="comfort-container">
+
+<div class="comfort-text">
+<h2>Where Comfort Meets Excellence</h2>
+<p>
+Our private boarding environment combines architectural elegance advanced climate systems
+and curated daily enrichment to create a stay that feels like home yet exceeds it.
+</p>
+<a href="contact.html" class="comfort-btn">Discover More</a>
+</div>
+
+<div class="comfort-image">
+<img src="images/pet-suite.jpg.jpeg" alt="Luxury Suite">
+</div>
+
+</div>
+</section>
+<!-- WHY SECTION -->
+<section class="why">
+
+    <h2>Why Choose Our Pet Hotel</h2>
+
+  ٠<div class="why-card">
+<div class="why-icon">★</div>
+<h3>24 Hour Care</h3>
+<p>
+Professional supervision around the clock ensuring safety comfort
+and complete peace of mind.
+</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">✦</div>
+<h3>Outdoor Play Areas</h3>
+<p>
+Secure green spaces designed for exercise engagement
+and structured social interaction.
+</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">◆</div>
+<h3>Personalized Attention</h3>
+<p>
+Individual care plans tailored to your dog’s routine
+preferences and wellbeing.
+</p>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <p>© 2026 Pet Hotel. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+const whyCards = document.querySelectorAll('.why-card');
+
+window.addEventListener('scroll',()=>{
+whyCards.forEach(card=>{
+const rect = card.getBoundingClientRect();
+if(rect.top < window.innerHeight - 100){
+card.classList.add('show');
+}
+});
+});
+</script>
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll',()=>{
+reveals.forEach(el=>{
+const top = el.getBoundingClientRect().top;
+if(top < window.innerHeight - 100){
+el.classList.add('active');
+}
+});
+});
+</script>
+<script>
+window.addEventListener('scroll',function(){
+const nav = document.querySelector('.navbar');
+if(window.scrollY > 80){
+nav.classList.add('scrolled');
+}else{
+nav.classList.remove('scrolled');
+}
+});
+</script>
+<script>
+
+let zoomLevel = 100;
+
+document.getElementById("zoomIn").addEventListener("click", function(){
+  zoomLevel += 10;
+  document.body.style.zoom = zoomLevel + "%";
+});
+
+document.getElementById("zoomOut").addEventListener("click", function(){
+  zoomLevel -= 10;
+  document.body.style.zoom = zoomLevel + "%";
+});
+
+</script>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>

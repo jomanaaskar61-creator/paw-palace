@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Pet Hotel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="pageWrapper">
+    <div class="accessibility-controls">
+  <button onclick="zoomPage(1)">A+</button>
+  <button onclick="zoomPage(-1)">A-</button>
+  <button onclick="toggleDarkMode()">🌙</button>
+</div>
+
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html">Pet Hotel</a>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="why-us.html">Why Us</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="faq-hero">
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about our pet hotel</p>
+  </section>
+
+  <!-- ===== FAQ SECTION ===== -->
+  <section class="faq-section">
+
+    <div class="faq-item">
+      <div class="faq-question">Is food included in the stay?</div>
+      <div class="faq-answer">
+        Yes premium meals are included and customized based on your dog needs.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Do you provide 24 7 supervision?</div>
+      <div class="faq-answer">
+        Our trained staff monitors all dogs day and night.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Can I visit my dog during the stay?</div>
+      <div class="faq-answer">
+        Yes scheduled visits are available upon request.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Are vaccinations required?</div>
+      <div class="faq-answer">
+        All dogs must be fully vaccinated before their stay.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Do you offer grooming services?</div>
+      <div class="faq-answer">
+        Yes professional grooming services are available upon request.
+      </div>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+/* =============================== */
+/* FAQ ACCORDION - مستقل بالكامل */
+/* =============================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach(function(item) {
+
+    const question = item.querySelector(".faq-question");
+
+    question.addEventListener("click", function() {
+
+      faqItems.forEach(function(i) {
+        if(i !== item) {
+          i.classList.remove("active");
+        }
+      });
+
+      item.classList.toggle("active");
+
+    });
+
+  });
+
+});
+</script>
+<script>
+function toggleDarkMode(){
+document.body.classList.toggle("dark-mode");
+}
+
+let size = 16;
+
+function increaseText(){
+size += 2;
+document.body.style.fontSize = size + "px";
+}
+
+function decreaseText(){
+size -= 2;
+document.body.style.fontSize = size + "px";
+}
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

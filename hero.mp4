@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Pet Hotel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="pageWrapper">
+    <div class="accessibility-controls">
+  <button onclick="zoomPage(1)">A+</button>
+  <button onclick="zoomPage(-1)">A-</button>
+  <button onclick="toggleDarkMode()">🌙</button>
+</div>
+
+<nav class="navbar">
+<div class="logo"><a href="index.html">Pet Hotel</a></div>
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="why-us.html">Why Us</a></li>
+  <li><a href="rooms.html">Rooms</a></li>
+  <li><a href="services.html">Services</a></li>
+  <li><a href="faq.html">FAQ</a></li>
+  <li><a href="reviews.html">Reviews</a></li>
+  <li><a href="privacy.html">Privacy</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="lux-hero">
+  <div class="lux-hero-content">
+    <h1 class="lux-title">Premium Care & Facilities</h1>
+    <div class="gold-line"></div>
+    <p>
+      Designed for comfort precision and uncompromising safety standards.
+      Where every detail reflects professional excellence.
+    </p>
+    <div class="scroll-indicator"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="services-intro">
+<h2 class="section-title">Designed To Exceed Expectations</h2>
+<div class="gold-line small"></div>
+<p>
+Every suite every walk and every detail is crafted to provide security comfort and happiness.
+Our facilities are engineered to create a peaceful and luxurious environment your dog will truly enjoy.
+</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services-wrapper">
+
+<div class="service-card">
+<img src="images/classic-room.jpg" alt="Spacious climate controlled dog suite with soft bedding wooden flooring and calm lighting">
+<div class="service-box">
+<h3 class="animated-title">Climate Controlled Suites</h3>
+<p>
+Advanced heating and cooling systems combined with luxury interiors create a calm
+temperature controlled environment designed for maximum relaxation.
+</p>
+<ul>
+<li>Underfloor heating</li>
+<li>Air circulation control</li>
+<li>Private enclosures</li>
+<li>Noise reduction design</li>
+</ul>
+</div>
+</div>
+
+<div class="service-card">
+<img src="images/forest-walk.jpg" alt="Secure outdoor grass area for dogs with fenced boundaries and supervised play space">
+<div class="service-box">
+<h3 class="animated-title">Secure Outdoor Enrichment</h3>
+<p>
+Structured outdoor programs provide stimulation and safe physical engagement
+within carefully monitored secure boundaries.
+</p>
+<ul>
+<li>Private grass areas</li>
+<li>Supervised walks</li>
+<li>Daily activity programs</li>
+<li>Safe secure perimeters</li>
+</ul>
+</div>
+</div>
+
+<div class="service-card">
+<img src="images/veterinary-care.jpg" alt="Professional veterinary supervision inside luxury pet hotel with monitoring equipment">
+<div class="service-box">
+<h3 class="animated-title">24/7 Veterinary Supervision</h3>
+<p>
+Continuous monitoring ensures immediate response readiness and
+professional supervision around the clock.
+</p>
+<ul>
+<li>On site veterinary support</li>
+<li>Emergency preparedness</li>
+<li>Health monitoring</li>
+<li>Professional oversight</li>
+</ul>
+</div>
+</div>
+
+<div class="service-card">
+<img src="images/grooming-spa.jpg"alt="Luxury dog grooming spa area with professional styling and bathing facilities" >
+<div class="service-box">
+<h3 class="animated-title">Premium Grooming & Spa</h3>
+<p>
+Luxury grooming treatments designed to refresh energize and care for your dog’s coat and comfort.
+</p>
+<ul>
+<li>Professional styling</li>
+<li>Luxury bathing sessions</li>
+<li>Skin conditioning</li>
+<li>Stress free spa experience</li>
+</ul>
+</div>
+</div>
+
+</section>
+
+<!-- STATS -->
+<section class="lux-stats">
+<div>
+<h3>24/7</h3>
+<p>Veterinary Support</p>
+</div>
+<div>
+<h3>500+</h3>
+<p>Happy Guests</p>
+</div>
+<div>
+<h3>12</h3>
+<p>Years of Excellence</p>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-luxury">
+<h2>Where Excellence Meets Care</h2>
+<p>Experience refined comfort and professional dedication.</p>
+<a href="contact.html" class="lux-btn">Book Private Consultation</a>
+</section>
+
+<script>
+const cards = document.querySelectorAll('.service-card');
+
+window.addEventListener('scroll', () => {
+cards.forEach(card => {
+const rect = card.getBoundingClientRect();
+if(rect.top < window.innerHeight - 120){
+card.classList.add('show');
+}
+});
+});
+</script>
+<script src="script.js"></script>
+</body>
+</html>

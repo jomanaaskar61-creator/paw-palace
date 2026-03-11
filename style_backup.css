@@ -1,0 +1,253 @@
+// ===== SCROLL REVEAL =====
+
+const revealElements = document.querySelectorAll(".luxury-intro h2, .luxury-intro p, .why h2, .why-box");
+
+revealElements.forEach(el => {
+    el.classList.add("reveal");
+});
+
+function revealOnScroll() {
+    revealElements.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add("active");
+        }
+    });
+
+    // ===== حماية من الخطأ إذا why h2 غير موجود =====
+    const whyTitle = document.querySelector(".why h2");
+    if (whyTitle) {
+        const titleTop = whyTitle.getBoundingClientRect().top;
+        if (titleTop < window.innerHeight - 120) {
+            whyTitle.classList.add("active");
+        }
+    }
+}
+
+window.addEventListener("scroll", revealOnScroll);
+
+
+
+// ===== ROOMS HEADER SAFE ACTIVATION =====
+
+// حماية من الخطأ إذا العنصر غير موجود في بعض الصفحات
+const header = document.querySelector(".rooms-header");
+
+function activateHeader() {
+
+    if (!header) return; // أهم سطر يمنع انهيار الجافاسكربت
+
+    const top = header.getBoundingClientRect().top;
+
+    if (top < window.innerHeight - 100) {
+        header.classList.add("active");
+    }
+}
+
+window.addEventListener("scroll", activateHeader);
+activateHeader();
+
+
+
+// ===== SERVICE CARDS REVEAL =====
+
+const cards = document.querySelectorAll(".service-card");
+
+window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if(cardTop < window.innerHeight - 100){
+            card.classList.add("show");
+        }
+    });
+});
+
+
+
+// =====================================
+// 3D REAL MOUSE TILT EFFECT
+// =====================================
+
+// تصحيح: كان يتم استخدام cards بدل tiltCards
+const tiltCards = document.querySelectorAll(".feature");
+
+tiltCards.forEach(card => {
+
+  card.addEventListener("mousemove", (e) => {
+
+    const rect = card.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = -(y - centerY) / 15;
+    const rotateY = (x - centerX) / 15;
+
+    card.style.transform =
+      `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform =
+      "rotateX(0deg) rotateY(0deg) scale(1)";
+  });
+
+});
+
+
+
+// =====================================
+// MOUSE LIGHT FOLLOW EFFECT
+// =====================================
+
+tiltCards.forEach(card => {
+
+  card.addEventListener("mousemove", (e) => {
+
+    const rect = card.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    card.style.setProperty("--x", `${x}px`);
+    card.style.setProperty("--y", `${y}px`);
+
+  });
+
+});
+
+
+
+// =====================================
+// FAQ ACCORDION SAFE
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach(function (item) {
+
+    const question = item.querySelector(".faq-question");
+
+    if (!question) return; // حماية
+
+    question.addEventListener("click", function () {
+
+      faqItems.forEach(function (i) {
+        if (i !== item) {
+          i.classList.remove("active");
+        }
+      });
+
+      item.classList.toggle("active");
+
+    });
+
+  });
+
+});
+
+
+
+// =====================================
+// SCROLL TO TOP SAFE
+// =====================================
+
+const scrollBtn = document.getElementById("scrollTopBtn");
+
+if (scrollBtn) {
+
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 300){
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+  });
+
+  scrollBtn.addEventListener("click", function(){
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+  });
+
+}
+
+
+
+// =====================================
+// FONT SIZE ACCESSIBILITY
+// =====================================
+
+function changeFontSize(value){
+
+  document.body.classList.remove("font-large");
+  document.body.classList.remove("font-small");
+
+  if(value === 1){
+    document.body.classList.add("font-large");
+  }
+
+  if(value === -1){
+    document.body.classList.add("font-small");
+  }
+}
+
+
+
+// =====================================
+// HIGH CONTRAST SAFE
+// =====================================
+
+const contrastBtn = document.getElementById("contrastToggle");
+
+if (contrastBtn) {
+  contrastBtn.addEventListener("click", function(){
+    document.body.classList.toggle("high-contrast");
+  });
+}
+
+
+
+// =====================================
+// READ PAGE ALOUD SAFE
+// =====================================
+
+const readBtn = document.getElementById("readBtn");
+
+if (readBtn) {
+
+  readBtn.addEventListener("click", function(){
+
+    const text = document.body.innerText;
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+    speech.rate = 1;
+    speech.pitch = 1;
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+
+  });
+
+}
+let zoomLevel = 1;
+
+function zoomPage(direction){
+zoomLevel += direction * 0.1;
+document.body.style.zoom = zoomLevel;
+}
+
+function toggleDarkMode(){
+document.body.classList.toggle("dark-mode");
+}

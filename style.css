@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms | Pet Hotel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="pageWrapper">
+    <div class="accessibility-controls">
+  <button onclick="zoomPage(1)">A+</button>
+  <button onclick="zoomPage(-1)">A-</button>
+  <button onclick="toggleDarkMode()">🌙</button>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="index.html">Pet Hotel</a>
+    </div>
+
+   <ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="why-us.html">Why Us</a></li>
+  <li><a href="rooms.html">Rooms</a></li>
+  <li><a href="services.html">Services</a></li>
+  <li><a href="faq.html">FAQ</a></li>
+  <li><a href="reviews.html">Reviews</a></li>
+  <li><a href="privacy.html">Privacy</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <h1>Our Luxury Rooms</h1>
+    <p>Comfort designed for every dog personality</p>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms">
+
+    <div class="room-card">
+        <img src="images/classic-room.jpg" 
+     alt="Classic dog room with soft bedding and warm wooden floor">
+        <h3>Classic Room</h3>
+        <p>Cozy private space with daily walks and play time.</p>
+    </div>
+
+    <div class="room-card">
+        <img src="images/premium-suite.jpg" 
+     alt="Spacious premium dog suite with large bed and natural lighting">
+        <h3>Premium Suite</h3>
+        <p>Spacious suite with personalized care and premium bedding.</p>
+    </div>
+
+    <div class="room-card">
+        <img src="images/vip-experience.jpg" 
+     alt="Luxury VIP dog suite with spa area and premium grooming service">
+        <h3>VIP Experience</h3>
+        <p>Luxury stay with grooming spa and extra attention.</p>
+    </div>
+
+</section>
+<!-- LUXURY STATS SECTION -->
+<section class="luxury-stats">
+
+    <div class="stats-container">
+
+        <div class="stat-box">
+            <h3 class="counter" data-target="24">0</h3>
+            <p>Hours Professional Supervision</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 class="counter" data-target="150">0</h3>
+            <p>Happy Dogs Every Month</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 class="counter" data-target="5">0</h3>
+            <p>Luxury Care Programs</p>
+        </div>
+
+    </div>
+
+<section class="luxury-strip">
+    <div class="luxury-track">
+        <span>24/7 Care</span>
+        <span>•</span>
+        <span>Tailored Experience</span>
+        <span>•</span>
+        <span>Luxury Stay</span>
+        <span>•</span>
+
+        <!-- تكرار 1 -->
+        <span>24/7 Care</span>
+        <span>•</span>
+        <span>Tailored Experience</span>
+        <span>•</span>
+        <span>Luxury Stay</span>
+        <span>•</span>
+
+        <!-- تكرار 2 -->
+        <span>24/7 Care</span>
+        <span>•</span>
+        <span>Tailored Experience</span>
+        <span>•</span>
+        <span>Luxury Stay</span>
+        <span>•</span>
+    </div>
+</section>
+<!-- PACKAGE DETAILS -->
+<section class="package-details">
+
+    <!-- Elegant Header -->
+    <div class="rooms-header">
+
+        <h2 class="elegant-title">
+            Our Care Packages In Detail
+        </h2>
+
+        <div class="elegant-divider">
+            <span></span>
+        </div>
+
+        <p class="package-subtext">
+            Choose the perfect stay tailored to your dog’s personality comfort and activity level.
+        </p>
+
+    </div>
+
+    <div class="packages-container">
+
+        <div class="package-card vip">
+            <h3>VIP Package</h3>
+            <div class="package-price">$85 <span>/ per day</span></div>
+            <ul>
+                <li>Four daily walks or activities</li>
+                <li>Private grass outdoor area</li>
+                <li>Daily photo and activity updates</li>
+                <li>Customized reward system</li>
+            </ul>
+        </div>
+
+        <div class="package-card classic">
+            <h3>Classic Package</h3>
+            <div class="package-price">$55 <span>/ per day</span></div>
+            <ul>
+                <li>Three daily walks or activities</li>
+                <li>Indoor play area</li>
+                <li>Relaxation zone</li>
+                <li>Grooming and cleaning session</li>
+            </ul>
+        </div>
+
+        <div class="package-card daycare">
+            <h3>Daycare Package</h3>
+            <div class="package-price">$35 <span>/ per day</span></div>
+            <ul>
+                <li>Two daily walks</li>
+                <li>Outdoor play area</li>
+                <li>Agility track</li>
+                <li>Sand digging zone</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="package-note">
+        Custom packages are available for long stays or dogs with special requirements.
+        Please contact us to arrange a personalized plan.
+    </div>
+
+</section>
+
+<footer class="main-footer">
+    <p>© 2026 Pet Hotel. All Rights Reserved.</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const counters = document.querySelectorAll(".counter");
+    const boxes = document.querySelectorAll(".stat-box");
+
+    const startCounter = (counter) => {
+        const target = +counter.getAttribute("data-target");
+        let count = 0;
+
+        const update = () => {
+            const increment = target / 80;
+
+            if (count < target) {
+                count += increment;
+                counter.innerText = Math.floor(count);
+                requestAnimationFrame(update);
+            } else {
+                counter.innerText = target;
+            }
+        };
+
+        update();
+    };
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("active");
+
+                const counter = entry.target.querySelector(".counter");
+                if(counter){
+                    startCounter(counter);
+                }
+
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.4 });
+
+    boxes.forEach(box => {
+        observer.observe(box);
+    });
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const cards = document.querySelectorAll(".package-card");
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    cards.forEach(function(card) {
+        observer.observe(card);
+    });
+
+});
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

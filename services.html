@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews - Pet Hotel</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+  <div id="pageWrapper">
+    <div class="accessibility-controls">
+  <button onclick="zoomPage(1)">A+</button>
+  <button onclick="zoomPage(-1)">A-</button>
+  <button onclick="toggleDarkMode()">🌙</button>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <a href="index.html">Pet Hotel</a>
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="why-us.html">Why Us</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="reviews-hero">
+  <h1>Client Experiences</h1>
+  <p>Rated by loving dog owners</p>
+</section>
+
+<!-- RATING SUMMARY -->
+<section class="rating-summary">
+
+  <div class="rating-number">
+    <h2>4.9</h2>
+    <span>★★★★★</span>
+    <p>Based on 128 reviews</p>
+  </div>
+
+  <div class="rating-bars">
+    <div class="bar"><span>5★</span><div class="bar-line"><div class="bar-fill" style="width:90%"></div></div></div>
+    <div class="bar"><span>4★</span><div class="bar-line"><div class="bar-fill" style="width:70%"></div></div></div>
+    <div class="bar"><span>3★</span><div class="bar-line"><div class="bar-fill" style="width:30%"></div></div></div>
+    <div class="bar"><span>2★</span><div class="bar-line"><div class="bar-fill" style="width:10%"></div></div></div>
+    <div class="bar"><span>1★</span><div class="bar-line"><div class="bar-fill" style="width:5%"></div></div></div>
+  </div>
+
+</section>
+
+<!-- REVIEW FORM -->
+<section class="review-form">
+  <h3>Leave Your Review</h3>
+
+  <div class="stars" id="stars">
+    <span data="1">★</span>
+    <span data="2">★</span>
+    <span data="3">★</span>
+    <span data="4">★</span>
+    <span data="5">★</span>
+  </div>
+
+  <textarea id="comment" placeholder="Share your experience..."></textarea>
+  <button id="addReview">Submit Review</button>
+</section>
+
+<!-- REVIEWS GRID -->
+<section class="reviews-grid" id="reviewsGrid">
+  <div class="review-card">
+    <h4>★★★★★</h4>
+    <p>The best pet hotel experience we have ever had.</p>
+    <span>- Sarah M.</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>Pet Hotel</h3>
+      <p>Exclusive private boarding designed around your dog.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Email: info@pethotel.com</p>
+      <p>Phone: +962 7 9000 0000</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Pet Hotel. All rights reserved.
+  </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+let rating = 0;
+const stars = document.querySelectorAll('#stars span');
+
+stars.forEach(star=>{
+  star.addEventListener('click',()=>{
+    rating = star.getAttribute('data');
+    stars.forEach(s=>s.classList.remove('active'));
+    for(let i=0;i<rating;i++){
+      stars[i].classList.add('active');
+    }
+  });
+});
+
+document.getElementById('addReview').addEventListener('click',()=>{
+  const text = document.getElementById('comment').value;
+
+  if(rating==0 || text.trim()===''){
+    alert('Please select rating and write a review');
+    return;
+  }
+
+  const card = document.createElement('div');
+  card.classList.add('review-card');
+  card.innerHTML = `<h4>${'★'.repeat(rating)}</h4><p>${text}</p><span>- Guest</span>`;
+
+  document.getElementById('reviewsGrid').prepend(card);
+  document.getElementById('comment').value='';
+  stars.forEach(s=>s.classList.remove('active'));
+  rating=0;
+});
+
+/* Scroll Animation */
+function revealCards(){
+  const cards = document.querySelectorAll('.review-card');
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80){
+      card.style.opacity="1";
+      card.style.transform="translateY(0)";
+    }
+  });
+}
+
+window.addEventListener('scroll', revealCards);
+window.addEventListener('load', revealCards);
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

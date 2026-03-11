@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Pet Hotel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="pageWrapper">
+    <div class="accessibility-controls">
+  <button onclick="zoomPage(1)">A+</button>
+  <button onclick="zoomPage(-1)">A-</button>
+  <button onclick="toggleDarkMode()">🌙</button>
+</div>
+
+<nav class="navbar">
+    <div class="logo">
+        <a href="index.html">Pet Hotel</a>
+    </div>
+    <ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="why-us.html">Why Us</a></li>
+  <li><a href="rooms.html">Rooms</a></li>
+  <li><a href="services.html">Services</a></li>
+  <li><a href="faq.html">FAQ</a></li>
+  <li><a href="reviews.html">Reviews</a></li>
+  <li><a href="privacy.html">Privacy</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<div class="contact-banner">
+    <h1>Contact Our Luxury Care Team</h1>
+    <p>We are ready to assist you with refined personalised support.</p>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+
+    <h2 class="section-title">Get In Touch</h2>
+
+    <div class="contact-container">
+
+        <!-- INFO CARD -->
+        <div class="contact-info">
+
+            <div class="info-item">
+                <span class="icon">📞</span>
+                <div>
+                    <h4>Phone</h4>
+                    <p>+962 7 9000 0000</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">✉️</span>
+                <div>
+                    <h4>Email</h4>
+                    <p>info@pethotel.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">📍</span>
+                <div>
+                    <h4>Location</h4>
+                    <p>Hong Kong China</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">⏰</span>
+                <div>
+                    <h4>Working Hours</h4>
+                    <p>Open 24 Hours Supervised Care</p>
+                </div>
+            </div>
+
+            <div class="trust-note">
+                ✓ 24/7 Supervision  
+                ✓ Professional Veterinary Support  
+                ✓ Secure Facilities
+            </div>
+
+        </div>
+
+        <!-- FORM CARD -->
+        <div class="contact-form">
+
+            <div class="form-badge">Premium Support</div>
+
+            <h3>Send Us A Message</h3>
+
+            <form>
+                <input type="text" placeholder="Owner Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="text" placeholder="Dog Name">
+
+                <select required>
+                    <option value="">Select Service</option>
+                    <option>Luxury Suites</option>
+                    <option>Outdoor Program</option>
+                    <option>Grooming & Spa</option>
+                    <option>VIP Full Experience</option>
+                </select>
+
+                <textarea rows="5" placeholder="Tell us about your dog and preferred dates"></textarea>
+
+                <button type="submit">Request Reservation</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MAP (Hong Kong) -->
+<section class="map-section">
+    <iframe 
+        src="https://maps.google.com/maps?q=Hong%20Kong%20China&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen>
+    </iframe>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-bottom">
+        © 2026 Pet Hotel All Rights Reserved
+    </div>
+</footer>
+<script>
+function toggleDarkMode(){
+document.body.style.backgroundColor = "#1e1e1e";
+document.body.style.color = "white";
+}
+
+function increaseText(){
+document.body.style.fontSize = "20px";
+}
+
+function decreaseText(){
+document.body.style.fontSize = "14px";
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>
